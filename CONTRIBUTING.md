@@ -1,3 +1,3 @@
 # Contributing
 
-Use a focused branch, explain the operational problem, add or update tests, run the documented checks, and submit a reviewable change. Security reports belong in the private process described in `SECURITY.md`, not public issues.
+Explain the operational decision affected, add deterministic tests, and run `pytest -q` plus `python -m compileall -q app tests`. Generated fixtures must say **SIMULATED TELEMETRY**. Never submit actual household, organization, national utility, location, credential, or device-identity data.

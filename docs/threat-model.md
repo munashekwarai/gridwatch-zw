@@ -1,15 +1,20 @@
-# Threat Model
+# GridWatch ZW Threat Model
 
 ## Assets
-Service availability, stored evidence, configuration, credentials, audit integrity, and operator trust.
 
-## Threats and controls
-- Malformed or oversized input: bounds, schemas, and rejection before processing.
-- Injection: parameterized storage and no shell interpolation of user values.
-- Unauthorized access: deployment authentication, least privilege, and ownership/RBAC where the domain requires it.
-- Replay and flooding: idempotency/version checks, timeouts, rate policy, and auditable failures.
-- Secret disclosure: environment injection, ignored local files, and redacted errors.
-- Supply-chain compromise: small dependency surface, lock/pin review, and CI.
+Telemetry integrity, outage duration, energy analytics, site privacy, device identity, historical availability, and service availability.
+
+| Threat | Current control | Deployment requirement |
+|---|---|---|
+| Fabricated national claims | Persistent `SIMULATED TELEMETRY` labels and documentation | Governance over exports and presentations |
+| Forged device readings | Bounds and ordered timestamps only | Device authentication, signatures, replay defense |
+| Reordered or duplicate data | Strictly increasing timestamps and unique database constraint | Quarantine/reconciliation pipeline for delayed devices |
+| Analytics manipulation through gaps | Explicit coverage and null no-data availability | Gap alerting and device-health monitoring |
+| SQL injection | Parameterized statements | Least-privilege filesystem/service account |
+| Sensitive pattern disclosure | Local binding and separate data volume | Authentication, authorization, TLS, retention, encryption |
+| Simulator contamination | Explicit source and label | Disable or authorize simulator in real deployments |
+| Resource exhaustion | API numeric/count bounds | Rate limits, payload limits, monitoring, multi-site broker |
 
 ## Residual risk
-SIMULATED TELEMETRY is not national Zimbabwe electricity data and hardware integrations require site-specific adapters.
+
+Voltage alone does not prove utility cause, national conditions, physical infrastructure ownership, or meter accuracy. Sampled power integration is an estimate. A compromised application host or sensor can falsify readings. The platform does not claim revenue-grade measurement, forecasting, or certified electrical safety decisions.

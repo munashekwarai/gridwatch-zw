@@ -1,0 +1,11 @@
+services:
+  gridwatch:
+    build: .
+    ports: ["127.0.0.1:8002:8000"]
+    environment: {GRIDWATCH_DB: /data/gridwatch.db}
+    volumes: ["gridwatch_data:/data"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  gridwatch_data: {}
