@@ -20,11 +20,17 @@ A telemetry engine validates timestamped readings, detects outages/restorations,
 ## Architecture
 ```mermaid
 flowchart LR
-  Input[Validated input] --> Core[Domain engine]
-  Core --> Store[(Durable store)]
-  CLI[CLI] --> Core
-  API[REST API] --> Core
-  Core --> Evidence[Results and evidence]
+  Simulator[Telemetry simulator] --> Validate[Reading validation]
+  Device[Optional site adapter] --> Validate
+  Validate --> Series[(Timestamped readings)]
+  Series --> State[Grid-state detector]
+  State --> Events[Outage / restoration events]
+  Series --> Energy[Solar and battery analytics]
+  Events & Energy --> Daily[Daily availability summary]
+  Daily --> API[REST analytics API]
+  API --> Dashboard[Web dashboard]
+  Label[SIMULATED TELEMETRY label] --> Simulator
+  Label --> Dashboard
 ```
 See [architecture](docs/architecture.md).
 
